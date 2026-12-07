@@ -2,148 +2,341 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ERZO VPN</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
+:root{
+--purple:#a855f7;
+--muted:#96939f;
+--border:#292531;
+}
 body{
 margin:0;
-background:radial-gradient(ellipse at top,#251039,#08080c 55%);
 color:#fff;
+background:#08080b;
 font-family:-apple-system,BlinkMacSystemFont,sans-serif;
 min-height:100vh;
 }
-main{max-width:480px;margin:auto;padding:24px 20px 110px}
-header{display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:24px;font-weight:900;letter-spacing:4px}
-.purple{color:#b66aff}
-.badge{font-size:10px;letter-spacing:2px;color:#b66aff;border:1px solid #67339a;padding:8px;border-radius:20px}
-.hero{text-align:center;padding:30px 0}
-.logo{
-font-size:65px;font-weight:950;letter-spacing:9px;
-background:linear-gradient(#fff,#777184,#eee);
+main{
+max-width:500px;
+margin:auto;
+padding:24px 20px 120px;
+}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:30px;
+}
+.brand{
+font-size:24px;
+font-weight:900;
+letter-spacing:5px;
+}
+.purple{color:var(--purple)}
+.badge{
+font-size:10px;
+letter-spacing:2px;
+color:#c084fc;
+border:1px solid #54316e;
+padding:8px 12px;
+border-radius:30px;
+}
+.hero{
+text-align:center;
+padding:12px 0 25px;
+background:radial-gradient(ellipse,#28113d 0%,transparent 70%);
+}
+.emblem{
+font-size:70px;
+font-weight:1000;
+font-style:italic;
+line-height:1;
+background:linear-gradient(155deg,#fff,#555,#eee,#9333ea);
 -webkit-background-clip:text;
--webkit-text-fill-color:transparent;
-filter:drop-shadow(0 0 20px #8b00ff);
+color:transparent;
 }
-.slogan{color:#aaa0b5;font-size:13px}
+.logo{
+font-size:58px;
+font-weight:950;
+letter-spacing:10px;
+background:linear-gradient(#fff,#777,#eee);
+-webkit-background-clip:text;
+color:transparent;
+}
+.subtitle{
+color:#b66aff;
+letter-spacing:9px;
+font-size:13px;
+}
+.slogan{
+color:var(--muted);
+font-size:13px;
+margin-top:20px;
+}
 .power{
-width:155px;height:155px;border-radius:50%;
-border:2px solid #ac50ff;
-background:radial-gradient(#30104f,#100b19);
-color:#d7a4ff;font-size:65px;
-box-shadow:0 0 45px #8b00ff55,inset 0 0 25px #8b00ff44;
-margin:30px auto 15px;
-display:block;cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+width:150px;
+height:150px;
+margin:32px auto 20px;
+border-radius:50%;
+border:2px solid #a855f7;
+background:radial-gradient(circle,#351450,#110b1a);
+box-shadow:0 0 45px #9333ea40,inset 0 0 25px #9333ea30;
+color:#d8b4fe;
+animation:pulse 3s infinite;
 }
-.status{font-size:12px;letter-spacing:2px;color:#a18caf}
+@keyframes pulse{
+50%{box-shadow:0 0 65px #9333ea65}
+}
+.status{
+color:#aaa3b5;
+font-size:11px;
+letter-spacing:3px;
+}
 .card{
-background:linear-gradient(135deg,#191322,#101016);
-border:1px solid #382349;
-border-radius:20px;padding:20px;margin:12px 0;
+background:linear-gradient(145deg,#17141e,#101014);
+border:1px solid var(--border);
+border-radius:22px;
+padding:20px;
+margin:14px 0;
 }
-small{color:#91869f}
-h2{font-size:22px}
-h3{margin:8px 0}
-button{font:inherit;cursor:pointer;color:white}
-.action{
-width:100%;border:0;border-radius:14px;
-padding:16px;font-weight:700;
-background:linear-gradient(110deg,#6500cc,#a33cff);
-box-shadow:0 5px 25px #8b00ff33;
+.label{
+color:var(--muted);
+font-size:11px;
+letter-spacing:1px;
+}
+h2{font-size:24px;margin:12px 0}
+h3{margin:10px 0}
+p{color:var(--muted);font-size:13px;line-height:1.6}
+button{
+font:inherit;
+color:inherit;
+cursor:pointer;
+-webkit-tap-highlight-color:transparent;
+}
+.primary{
+width:100%;
+border:0;
+border-radius:14px;
+padding:16px;
+background:linear-gradient(110deg,#6500d4,#a855f7);
+font-weight:700;
+margin-top:12px;
+}
+.secondary{
+width:100%;
+padding:14px;
+border:1px solid #393141;
+border-radius:14px;
+background:#19151f;
+margin-top:10px;
 }
 .row{
-display:flex;justify-content:space-between;
-align-items:center;gap:12px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+.page{display:none}
+.page.active{
+display:block;
+animation:appear .3s ease;
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
 }
 nav{
-position:fixed;bottom:0;left:0;right:0;
-display:flex;justify-content:space-around;
-background:#100d18f5;border-top:1px solid #39234c;
-padding:14px 0 calc(14px + env(safe-area-inset-bottom));
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+display:flex;
+justify-content:space-around;
+background:#100e17f5;
+backdrop-filter:blur(20px);
+border-top:1px solid #30243c;
+padding:12px 4px calc(12px + env(safe-area-inset-bottom));
 }
 nav button{
-background:none;border:0;color:#93859f;
+background:none;
+border:0;
+color:#827b90;
 font-size:11px;
+flex:1;
 }
-nav span{display:block;font-size:23px;margin-bottom:5px}
-nav button.active{color:#c17aff}
-.page{display:none}
-.page.active{display:block;animation:fade .25s}
-@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+nav button.active{color:#c084fc}
+nav span{
+display:block;
+font-size:24px;
+margin-bottom:5px;
+}
+.server{
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 12px;
+background:none;
+border:0;
+border-bottom:1px solid #292531;
+text-align:left;
+}
+.server.selected{color:#c084fc}
+.price{
+font-size:28px;
+font-weight:800;
+}
+.avatar{
+width:60px;
+height:60px;
+border-radius:50%;
+background:#38145a;
+display:grid;
+place-items:center;
+font-size:26px;
+overflow:hidden;
+}
+.avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div class="brand">ERZO<span class="purple">.</span></div>
-<div class="badge">DEMO</div>
+<div class="badge">DEMO 2.0</div>
 </header>
 
 <section id="home" class="page active">
 <div class="hero">
+<div class="emblem">E</div>
 <div class="logo">ERZO</div>
-<div class="purple">V P N</div>
-<p class="slogan">Приватность — не привилегия.</p>
-<button class="power" onclick="show('plans')">⏻</button>
+<div class="subtitle">VPN</div>
+<div class="slogan">Приватность — не привилегия.</div>
+
+<button class="power" onclick="show('plans')" aria-label="Выбрать подписку">
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+<path d="M32 6v25"/>
+<path d="M17 16a23 23 0 1 0 30 0"/>
+</svg>
+</button>
+
 <div class="status">НЕ ПОДКЛЮЧЕНО</div>
 </div>
+
 <div class="card">
-<small>ВАША ПОДПИСКА</small>
-<h3>Не активирована</h3>
-<p><small>Выберите подходящий тариф</small></p>
-<button class="action" onclick="show('plans')">Подключить ERZO VPN</button>
+<div class="label">ВАША ПОДПИСКА</div>
+<h2>Не активирована</h2>
+<p>Выберите подходящий тариф</p>
+<button class="primary" onclick="show('plans')">Подключить ERZO VPN</button>
 </div>
-<div class="card" onclick="demo()">
-<small class="purple">ПОДАРОК</small>
-<h3>24 часа бесплатно →</h3>
-<small>Попробуйте возможности ERZO</small>
+
+<div class="card" onclick="show('servers')">
+<div class="label">ВЫБРАННЫЙ СЕРВЕР</div>
+<h3 id="currentServer">Автоматический выбор</h3>
+<p>Выбрать другую локацию →</p>
+</div>
+
+<div class="card">
+<div class="label purple">ПРОБНЫЙ ПЕРИОД</div>
+<h2>24 часа бесплатно</h2>
+<p>Пробный доступ после запуска сервиса.</p>
+<button class="secondary" onclick="demo()">Попробовать ERZO</button>
 </div>
 </section>
 
 <section id="servers" class="page">
 <h2>Серверы</h2>
-<div class="card"><h3>🌐 ERZO Standard</h3><small>Планируемый сервер</small></div>
-<div class="card"><h3>⚡ ERZO Adaptive</h3><small>Экспериментальный режим</small></div>
-<div class="card"><h3>🇳🇱 Нидерланды</h3><small>Планируемый сервер</small></div>
-<div class="card"><h3>🇩🇪 Германия</h3><small>Планируемый сервер</small></div>
+<p>Предварительный список локаций</p>
+<div class="card">
+<button class="server selected" onclick="selectServer(this,'Автоматический выбор')">⚡ Автоматический выбор <span>›</span></button>
+<button class="server" onclick="selectServer(this,'🇩🇪 Германия')">🇩🇪 Германия <span>›</span></button>
+<button class="server" onclick="selectServer(this,'🇳🇱 Нидерланды')">🇳🇱 Нидерланды <span>›</span></button>
+<button class="server" onclick="selectServer(this,'🇫🇮 Финляндия')">🇫🇮 Финляндия <span>›</span></button>
+<button class="server" onclick="selectServer(this,'🇬🇧 Великобритания')">🇬🇧 Великобритания <span>›</span></button>
+<button class="server" onclick="selectServer(this,'🇹🇷 Турция')">🇹🇷 Турция <span>›</span></button>
+</div>
+<p>Серверы пока не подключены.</p>
 </section>
 
 <section id="plans" class="page">
 <h2>Подписка</h2>
-<small>Предварительные тарифы</small>
+<p>Предварительные тарифы ERZO VPN</p>
+
 <div class="card">
-<div class="row"><h3>1 месяц</h3><h2>199 ₽</h2></div>
-<button class="action" onclick="demo()">Выбрать</button>
+<div class="label">1 МЕСЯЦ</div>
+<h2 class="price">199 ₽</h2>
+<button class="primary" onclick="demo()">Выбрать</button>
 </div>
+
 <div class="card">
-<small class="purple">ВЫГОДНО</small>
-<div class="row"><h3>3 месяца</h3><h2>499 ₽</h2></div>
-<button class="action" onclick="demo()">Выбрать</button>
+<div class="label">3 МЕСЯЦА</div>
+<h2 class="price">499 ₽</h2>
+<button class="primary" onclick="demo()">Выбрать</button>
 </div>
+
 <div class="card">
-<div class="row"><h3>12 месяцев</h3><h2>1499 ₽</h2></div>
-<button class="action" onclick="demo()">Выбрать</button>
+<div class="label">6 МЕСЯЦЕВ</div>
+<h2 class="price">899 ₽</h2>
+<button class="primary" onclick="demo()">Выбрать</button>
+</div>
+
+<div class="card">
+<div class="label purple">12 МЕСЯЦЕВ · ВЫГОДНО</div>
+<h2 class="price">1499 ₽</h2>
+<button class="primary" onclick="demo()">Выбрать</button>
 </div>
 </section>
 
 <section id="profile" class="page">
 <h2>Личный кабинет</h2>
 <div class="card">
-<small>ПОЛЬЗОВАТЕЛЬ</small>
-<h3 id="username">Гость</h3>
-<small>Подписка не активирована</small>
+<div class="row">
+<div>
+<h3 id="username">Пользователь</h3>
+<p id="userid">Гостевой режим</p>
 </div>
-<div class="card" onclick="demo()"><h3>🎁 Пригласить друга →</h3></div>
-<div class="card" onclick="demo()"><h3>📲 Инструкция →</h3></div>
-<div class="card" onclick="demo()"><h3>💬 Поддержка →</h3></div>
-<div class="card"><small>ERZO VPN • Version 0.1</small></div>
+<div class="avatar" id="avatar">E</div>
+</div>
+</div>
+
+<div class="card">
+<div class="label">ПОДПИСКА</div>
+<h3>Не активирована</h3>
+<button class="primary" onclick="show('plans')">Управление подпиской</button>
+</div>
+
+<div class="card">
+<h3>Пригласи друга</h3>
+<p>Реферальная программа скоро будет доступна.</p>
+<button class="secondary" onclick="demo()">Пригласить</button>
+</div>
+
+<div class="card">
+<h3>Подключение VPN</h3>
+<p>После активации подписки потребуется установить совместимый VPN-клиент и импортировать персональную конфигурацию.</p>
+</div>
+
+<div class="card">
+<h3>Поддержка</h3>
+<button class="secondary" onclick="demo()">Связаться с нами</button>
+</div>
+
+<p style="text-align:center">ERZO VPN · VERSION 2.0</p>
 </section>
 </main>
 
 <nav>
-<button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Главная</button>
+<button data-page="home" class="active" onclick="show('home')"><span>⌂</span>Главная</button>
 <button data-page="servers" onclick="show('servers')"><span>◎</span>Серверы</button>
 <button data-page="plans" onclick="show('plans')"><span>◇</span>Подписка</button>
 <button data-page="profile" onclick="show('profile')"><span>♙</span>Профиль</button>
@@ -151,20 +344,50 @@ nav button.active{color:#c17aff}
 
 <script>
 const tg=window.Telegram?.WebApp;
+
 if(tg){
 tg.ready();
 tg.expand();
+tg.setHeaderColor?.('#08080b');
+tg.setBackgroundColor?.('#08080b');
+
 const user=tg.initDataUnsafe?.user;
-if(user)document.getElementById('username').textContent=user.first_name;
+
+if(user){
+document.getElementById('username').textContent=user.first_name+(user.last_name?' '+user.last_name:'');
+document.getElementById('userid').textContent='ID: '+user.id;
+
+if(user.photo_url){
+const img=document.createElement('img');
+img.src=user.photo_url;
+img.alt='Аватар';
+document.getElementById('avatar').replaceChildren(img);
 }
+}
+}
+
 function show(id){
 document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
 window.scrollTo(0,0);
 tg?.HapticFeedback?.impactOccurred('light');
 }
+
+function selectServer(button,name){
+document.querySelectorAll('.server').forEach(b=>b.classList.remove('selected'));
+button.classList.add('selected');
+document.getElementById('currentServer').textContent=name;
+tg?.HapticFeedback?.selectionChanged();
+show('home');
+}
+
 function demo(){
-alert('ERZO VPN — демонстрационная версия. Функция станет доступна после запуска сервиса.');
+const message='ERZO VPN — демонстрационная версия. Функция станет доступна после запуска серверной части.';
+if(tg?.initData&&tg.showAlert){
+tg.showAlert(message);
+}else{
+alert(message);
+}
 }
 </script>
 </body>
