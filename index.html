@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERZO VPN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(ellipse at top,#251039,#08080c 55%);
+color:#fff;
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+min-height:100vh;
+}
+main{max-width:480px;margin:auto;padding:24px 20px 110px}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:24px;font-weight:900;letter-spacing:4px}
+.purple{color:#b66aff}
+.badge{font-size:10px;letter-spacing:2px;color:#b66aff;border:1px solid #67339a;padding:8px;border-radius:20px}
+.hero{text-align:center;padding:30px 0}
+.logo{
+font-size:65px;font-weight:950;letter-spacing:9px;
+background:linear-gradient(#fff,#777184,#eee);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+filter:drop-shadow(0 0 20px #8b00ff);
+}
+.slogan{color:#aaa0b5;font-size:13px}
+.power{
+width:155px;height:155px;border-radius:50%;
+border:2px solid #ac50ff;
+background:radial-gradient(#30104f,#100b19);
+color:#d7a4ff;font-size:65px;
+box-shadow:0 0 45px #8b00ff55,inset 0 0 25px #8b00ff44;
+margin:30px auto 15px;
+display:block;cursor:pointer;
+}
+.status{font-size:12px;letter-spacing:2px;color:#a18caf}
+.card{
+background:linear-gradient(135deg,#191322,#101016);
+border:1px solid #382349;
+border-radius:20px;padding:20px;margin:12px 0;
+}
+small{color:#91869f}
+h2{font-size:22px}
+h3{margin:8px 0}
+button{font:inherit;cursor:pointer;color:white}
+.action{
+width:100%;border:0;border-radius:14px;
+padding:16px;font-weight:700;
+background:linear-gradient(110deg,#6500cc,#a33cff);
+box-shadow:0 5px 25px #8b00ff33;
+}
+.row{
+display:flex;justify-content:space-between;
+align-items:center;gap:12px;
+}
+nav{
+position:fixed;bottom:0;left:0;right:0;
+display:flex;justify-content:space-around;
+background:#100d18f5;border-top:1px solid #39234c;
+padding:14px 0 calc(14px + env(safe-area-inset-bottom));
+}
+nav button{
+background:none;border:0;color:#93859f;
+font-size:11px;
+}
+nav span{display:block;font-size:23px;margin-bottom:5px}
+nav button.active{color:#c17aff}
+.page{display:none}
+.page.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">ERZO<span class="purple">.</span></div>
+<div class="badge">DEMO</div>
+</header>
+
+<section id="home" class="page active">
+<div class="hero">
+<div class="logo">ERZO</div>
+<div class="purple">V P N</div>
+<p class="slogan">Приватность — не привилегия.</p>
+<button class="power" onclick="show('plans')">⏻</button>
+<div class="status">НЕ ПОДКЛЮЧЕНО</div>
+</div>
+<div class="card">
+<small>ВАША ПОДПИСКА</small>
+<h3>Не активирована</h3>
+<p><small>Выберите подходящий тариф</small></p>
+<button class="action" onclick="show('plans')">Подключить ERZO VPN</button>
+</div>
+<div class="card" onclick="demo()">
+<small class="purple">ПОДАРОК</small>
+<h3>24 часа бесплатно →</h3>
+<small>Попробуйте возможности ERZO</small>
+</div>
+</section>
+
+<section id="servers" class="page">
+<h2>Серверы</h2>
+<div class="card"><h3>🌐 ERZO Standard</h3><small>Планируемый сервер</small></div>
+<div class="card"><h3>⚡ ERZO Adaptive</h3><small>Экспериментальный режим</small></div>
+<div class="card"><h3>🇳🇱 Нидерланды</h3><small>Планируемый сервер</small></div>
+<div class="card"><h3>🇩🇪 Германия</h3><small>Планируемый сервер</small></div>
+</section>
+
+<section id="plans" class="page">
+<h2>Подписка</h2>
+<small>Предварительные тарифы</small>
+<div class="card">
+<div class="row"><h3>1 месяц</h3><h2>199 ₽</h2></div>
+<button class="action" onclick="demo()">Выбрать</button>
+</div>
+<div class="card">
+<small class="purple">ВЫГОДНО</small>
+<div class="row"><h3>3 месяца</h3><h2>499 ₽</h2></div>
+<button class="action" onclick="demo()">Выбрать</button>
+</div>
+<div class="card">
+<div class="row"><h3>12 месяцев</h3><h2>1499 ₽</h2></div>
+<button class="action" onclick="demo()">Выбрать</button>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>Личный кабинет</h2>
+<div class="card">
+<small>ПОЛЬЗОВАТЕЛЬ</small>
+<h3 id="username">Гость</h3>
+<small>Подписка не активирована</small>
+</div>
+<div class="card" onclick="demo()"><h3>🎁 Пригласить друга →</h3></div>
+<div class="card" onclick="demo()"><h3>📲 Инструкция →</h3></div>
+<div class="card" onclick="demo()"><h3>💬 Поддержка →</h3></div>
+<div class="card"><small>ERZO VPN • Version 0.1</small></div>
+</section>
+</main>
+
+<nav>
+<button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Главная</button>
+<button data-page="servers" onclick="show('servers')"><span>◎</span>Серверы</button>
+<button data-page="plans" onclick="show('plans')"><span>◇</span>Подписка</button>
+<button data-page="profile" onclick="show('profile')"><span>♙</span>Профиль</button>
+</nav>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){
+tg.ready();
+tg.expand();
+const user=tg.initDataUnsafe?.user;
+if(user)document.getElementById('username').textContent=user.first_name;
+}
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+window.scrollTo(0,0);
+tg?.HapticFeedback?.impactOccurred('light');
+}
+function demo(){
+alert('ERZO VPN — демонстрационная версия. Функция станет доступна после запуска сервиса.');
+}
+</script>
+</body>
+</html>
